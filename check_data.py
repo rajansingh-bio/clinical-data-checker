@@ -22,7 +22,7 @@ for index, row in data.iterrows():
         problems.append((row["subject"], "AE starts before first dose"))
 
     # Rule 3: Severity must not be empty
-    if pd.isna(row["severity"]):
+    if pd.isna(row["medium"]):
         problems.append((row["subject"], "Severity is missing"))
 
 # 3. Print the results.
