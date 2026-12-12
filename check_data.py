@@ -22,9 +22,13 @@ for index, row in data.iterrows():
         problems.append((row["subject"], "AE starts before first dose"))
 
     # Rule 3: Severity must not be empty
-    if pd.isna(row["medium"]):
+    if pd.isna(row["severity"]):
         problems.append((row["subject"], "Severity is missing"))
-
+    
+    # Rule 4: Severity must be Mild, Moderate or Severe
+    allowed = ["Mild", "Moderate", "Severe"]
+    if not pd.isna(row["severity"]) and row["severity"] not in allowed:
+        problems.append((row["subject"], "Severity value is not allowed"))
 # 3. Print the results.
 print("Found", len(problems), "problems:\n")
 for subject, message in problems:
